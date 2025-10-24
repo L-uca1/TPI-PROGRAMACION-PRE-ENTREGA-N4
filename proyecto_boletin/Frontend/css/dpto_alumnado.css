@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --color-primary: #D32F2F;   /* Rojo Institucional */
+    --color-dark: #212121;      /* Negro/Gris Oscuro */
+    --color-light: #FFFFFF;     /* Blanco */
+    --color-grey: #f4f4f4;      /* Gris claro para fondos */
+    --color-text-secondary: #555; /* Un gris para texto secundario */
+}
+
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif; 
+    margin: 0;
+    background-color: var(--color-grey);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Encabezado  --- */
+.main-header {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-container h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.user-nav { /* Aplicado al contenedor del usuario en el header */
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-weight: 600;
+}
+
+.btn-logout {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border: 2px solid var(--color-primary);
+}
+.btn-logout:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+/* --- Contenido Principal (Main) --- */
+.main-content {
+    padding: 3rem 2rem;
+    flex: 1;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--color-light);
+    padding: 0; /* Quitamos padding para que los hijos lo manejen */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Para que la tabla respete bordes redondeados */
+}
+
+.dashboard-container h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    padding: 1.5rem 2rem;
+    color: var(--color-dark);
+}
+
+/* --- Formulario de Filtros --- */
+.filter-form {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+    padding: 1.5rem 2rem;
+    background-color: #f9f9f9;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-group select {
+    padding: 0.7rem;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    min-width: 200px;
+}
+
+.btn-filter {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.btn-filter:hover {
+    background-color: #444;
+}
+
+/* --- Tabla de Calificaciones --- */
+.grades-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.grades-table thead {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    font-size: 0.9rem;
+}
+
+.grades-table th, .grades-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+.grades-table th { text-align: center; vertical-align: middle; }
+
+.grades-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.grades-table tbody tr:hover {
+    background-color: #f0f0f0;
+}
+.grades-table thead th:not(:last-child) {
+    border-right: 1px solid #FFFFFF;
+}
+.grades-table thead tr:first-child th {
+    border-bottom: 1px solid #FFFFFF; 
+}
+
+
+.grades-table.editable td { text-align: center; }
+
+.grades-table.editable input {
+    width: 90%;
+    max-width: 80px;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.grades-table.editable input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+}
+
+.grades-table.editable input[readonly] {
+    background-color: var(--color-grey);
+    cursor: not-allowed;
+    border-color: transparent;
+    font-weight: bold;
+}
+
+/* --- Botones de Acción (Guardar) --- */
+.action-buttons {
+    text-align: right;
+    margin-top: 0;
+    padding: 1.5rem 2rem;
+    background-color: #f9f9f9;
+    border-top: 1px solid #eee;
+}
+
+.btn-save {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    padding: 0.8rem 2rem;
+    border-radius: 4px;
+    border: none;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.btn-save:hover {
+    background-color: #b71c1c;
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.8rem;
+    margin-top: auto;
+}

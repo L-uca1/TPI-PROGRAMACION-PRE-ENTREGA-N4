@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Calificaciones - Boletín Digital</title>
+    <link rel="stylesheet" href="css/alumnos.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <h1>Boletín Digital</h1>
+            <nav class="user-nav">
+                <span id="user-welcome">Bienvenido...</span>
+                <a href="login.html" class="btn-logout">Cerrar Sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="dashboard-container">
+            <h2>Mis Calificaciones</h2>
+            <div class="student-info">
+                <p><strong>Alumno:</strong> <span id="student-name">Cargando...</span></p>
+                <p><strong>Curso:</strong> <span id="student-course">Cargando...</span></p>
+            </div>
+            <table class="grades-table">
+                <thead>
+                    <!-- Fila 1 del encabezado: Títulos principales -->
+                    <tr>
+                        <th rowspan="2">Materia</th>
+                        <th colspan="3">1er Cuatrimestre</th>
+                        <th colspan="3">2do Cuatrimestre</th>
+                        <th rowspan="2">Nota Final Anual</th>
+                    </tr>
+                    <!-- Fila 2 del encabezado: Subtítulos -->
+                    <tr>
+                        <th>1er Informe</th>
+                        <th>2do Informe</th>
+                        <th>Nota Cuat.</th>
+                        <th>1er Informe</th>
+                        <th>2do Informe</th>
+                        <th>Nota Cuat.</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-notas">
+                    <!-- Las filas con las notas reales se cargarán aquí con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Colegio Provincial Dr. Ernesto Guevara. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/vista_alumnos.js"></script>
+</body>
+
+</html>

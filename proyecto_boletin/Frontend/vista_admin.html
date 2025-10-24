@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración - Boletín Digital</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <h1>Panel de Administración</h1>
+            <nav class="user-nav">
+                <span id="welcome-message">Bienvenido, Admin</span>
+                <a href="login.html" class="btn-logout">Cerrar Sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="dashboard-container">
+            <h2>Gestión de Usuarios</h2>
+
+            <div class="toolbar">
+                <form id="search-form" class="search-form">
+                    <input type="search" id="search-input" name="dni" placeholder="Buscar por DNI...">
+                    <button type="submit" class="btn-filter">Buscar</button>
+                </form>
+                <div class="toolbar-actions">
+                    <button id="btn-add-new" class="btn-add-new">Añadir Nuevo Usuario</button>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nombre de Usuario</th>
+                        <th>Nombre Completo</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body">
+
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Colegio Provincial Dr. Ernesto Guevara. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/admin.js"></script>
+    <!-- ****** MODAL ****** -->
+    <div id="edit-user-modal" class="modal-overlay">
+        <div class="modal-content">
+            <form id="edit-user-form">
+                <span class="modal-close">&times;</span>
+                <h3>Editar Usuario</h3>
+
+                <div class="input-group">
+                    <label for="edit-username">Nombre de Usuario (no editable)</label>
+                    <input type="text" id="edit-username" name="username" readonly>
+                </div>
+                <div class="input-group">
+                    <label for="edit-dni">DNI (no editable)</label>
+                    <input type="text" id="edit-dni" name="dni" readonly>
+                </div>
+                <div class="input-group">
+                    <label for="edit-nombre">Nombre</label>
+                    <input type="text" id="edit-nombre" name="nombre">
+                </div>
+                <div class="input-group">
+                    <label for="edit-apellido">Apellido</label>
+                    <input type="text" id="edit-apellido" name="apellido">
+                </div>
+                <div class="input-group">
+                    <label for="edit-email">Email</label>
+                    <input type="email" id="edit-email" name="email">
+                </div>
+                <div class="input-group">
+                    <label for="edit-rol">Rol</label>
+                    <select id="edit-rol" name="rol"></select> <!-- Se llenará con JS -->
+                </div>
+                <div class="input-group" id="curso-group"> <!-- Se mostrará solo para estudiantes -->
+                    <label for="edit-curso">Curso</label>
+                    <select id="edit-curso" name="id_curso"></select> <!-- Se llenará con JS -->
+                </div>
+
+                <h4>Acciones de Administración</h4>
+                <div class="modal-status-actions">
+                    <button type="button" id="btn-approve-modal" class="btn-approve">Aprobar Usuario</button>
+                    <button type="button" id="btn-block-modal" class="btn-block">Bloquear Usuario</button>
+                    <button type="button" id="btn-reset-password-modal" class="btn-reset-password">Restablecer Contraseña</button>
+                </div>
+
+                <div class="modal-main-actions">
+                    <button type="button" id="btn-delete-modal" class="btn-delete">Eliminar Usuario</button>
+                    <button type="submit" class="btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

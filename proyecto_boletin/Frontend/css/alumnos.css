@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --color-primary: #D32F2F;   /* Rojo Institucional */
+    --color-dark: #212121;      /* Negro/Gris Oscuro */
+    --color-light: #FFFFFF;     /* Blanco */
+    --color-grey: #f4f4f4;      /* Gris claro para fondos */
+    --color-text: #333;         /* Color de texto principal */
+}
+
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif; 
+    margin: 0;
+    background-color: var(--color-grey); 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Encabezado --- */
+.main-header {
+    background-color: var(--color-dark); 
+    color: var(--color-light); 
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-container h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.user-nav span {
+    margin-right: 1.5rem;
+}
+
+.btn-logout {
+    background-color: var(--color-primary); 
+    color: var(--color-light); 
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: #b71c1c; 
+}
+
+/* --- Contenido Principal (Main) --- */
+.main-content {
+    padding: 2rem;
+    flex: 1;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--color-light); 
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-container h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--color-dark); 
+    border-bottom: 2px solid var(--color-grey); 
+    padding-bottom: 1rem;
+}
+
+.student-info {
+    margin-bottom: 2rem;
+    color: #555; 
+}
+
+.student-info p {
+    margin: 0.5rem 0;
+}
+
+/* --- Tabla de Calificaciones --- */
+.grades-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.grades-table thead {
+    background-color: var(--color-primary); 
+    color: var(--color-light);
+}
+
+.grades-table th, .grades-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.grades-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.grades-table tbody tr:hover {
+    background-color: #f0f0f0; 
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: var(--color-dark); 
+    color: var(--color-light); 
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.8rem;
+    margin-top: auto;
+}
+
+/* --- Reglas para bordes de la tabla --- */
+th:not(:last-child),
+td:not(:last-child) {
+    border-right: 1px solid #e0e0e0;
+}
+
+/* Ajuste para los encabezados */
+thead th[colspan="3"], 
+thead th[rowspan="2"]:first-of-type {
+    border-bottom: 1px solid #ffffff; 
+}

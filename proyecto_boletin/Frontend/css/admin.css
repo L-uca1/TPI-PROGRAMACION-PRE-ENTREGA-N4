@@ -1,0 +1,350 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --color-primary: #D32F2F;   /* Rojo Institucional */
+    --color-dark: #212121;      /* Negro/Gris Oscuro */
+    --color-light: #FFFFFF;     /* Blanco */
+    --color-grey: #f4f4f4;      /* Gris claro para fondos */
+    --color-text-secondary: #555; /* Un gris para texto secundario */
+}
+
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif; 
+    margin: 0;
+    background-color: var(--color-grey);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Encabezado --- */
+.main-header {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-container h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.user-nav span {
+    margin-right: 1.5rem;
+}
+
+.btn-logout {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border: 2px solid var(--color-primary);
+}
+.btn-logout:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+/* --- Contenido Principal (Main) --- */
+.main-content {
+    padding: 3rem 2rem;
+    flex: 1;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--color-light);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-container h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: var(--color-dark);
+    padding-bottom: 1rem;
+}
+
+/* --- Barra de herramientas del Admin --- */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.search-form { /* Clase para el formulario de búsqueda por DNI */
+    display: flex;
+}
+
+.search-form input {
+    min-width: 300px;
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px; /* Bordes redondeados solo a la izquierda */
+    border-right: none;
+}
+.search-form input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.btn-filter { /* Para el botón 'Buscar' */
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: 0.7rem 1.5rem;
+    border-radius: 0 4px 4px 0; /* Bordes redondeados solo a la derecha */
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-add-new { /* Para el botón 'Añadir Nuevo Usuario' */
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.btn-add-new:hover {
+    background-color: #b71c1c;
+}
+
+/* --- Tabla de Datos General --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+}
+
+.data-table th, .data-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle; /* Alinea verticalmente el contenido */
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f0f0f0;
+}
+
+/* --- Estilos para la Columna de Estado --- */
+.status-approved, .status-pending {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--color-light);
+    display: inline-block;
+}
+
+.status-approved {
+    background-color: #28a745; 
+}
+
+.status-pending {
+    background-color: #ffc107; 
+    color: var(--color-dark);
+}
+
+/* --- Estilos para la Columna de Acciones --- */
+.actions button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    font-weight: bold;
+    color: var(--color-light);
+    transition: opacity 0.3s;
+}
+.actions button:hover {
+    opacity: 0.8;
+}
+
+.btn-edit {
+    background-color: #007bff; /* Azul para editar */
+}
+
+/* Botones para el estado 'Pendiente' */
+.btn-approve { background-color: #28a745; } 
+.btn-reject { background-color: #6c757d; } 
+
+.actions button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.8rem;
+    margin-top: auto;
+}
+/* --- ESTILOS PARA EL MODAL/POPUP DE EDICIÓN --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 1rem;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--color-light);
+    padding: 2rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeInModal 0.3s ease-out;
+
+    max-height: 90vh; 
+    overflow-y: auto; 
+}
+
+.modal-content h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    color: var(--color-dark);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.3s;
+}
+.modal-close:hover {
+    color: var(--color-dark);
+}
+
+/* Unificamos estilos de input y select */
+.modal-content .input-group input,
+.modal-content .input-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+.modal-content .input-group input:focus,
+.modal-content .input-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+}
+.modal-content .input-group input[readonly] {
+    background-color: var(--color-grey);
+    cursor: not-allowed;
+}
+
+/* Aumentamos el espacio entre campos */
+.modal-content .input-group {
+    margin-bottom: 1.5rem;
+}
+
+.modal-content h4 {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+    font-size: 1rem;
+    color: #555;
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+/* --- BOTONES --- */
+/* Unificamos los contenedores de botones en una sola rejilla */
+.modal-status-actions, .modal-main-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
+    gap: 0.75rem;
+}
+.modal-main-actions {
+    margin-top: 1.5rem;
+}
+
+/* Estilo general para todos los botones del modal */
+.modal-content button {
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.modal-content button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Colores específicos */
+.btn-approve { background-color: #28a745; color: white; }
+.btn-block { background-color: #ffc107; color: var(--color-dark); }
+.btn-reset-password { background-color: #17a2b8; color: white; }
+.btn-delete { background-color: #6c757d; color: white; }
+.btn-delete:hover { background-color: var(--color-primary); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.modal-main-actions .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

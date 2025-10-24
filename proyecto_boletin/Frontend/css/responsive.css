@@ -1,0 +1,78 @@
+
+/* --- Media Queries para Diseño Responsivo (Móviles) --- */
+@media (max-width: 768px) {
+
+    /* --- Ajustes Generales --- */
+    .container {
+        padding: 0 1rem; /* Menos padding en los lados */
+    }
+
+    /* --- Header --- */
+    .main-header .container {
+        flex-direction: column; /* Apila el logo y la navegación */
+        gap: 1rem;
+    }
+
+    .main-nav {
+        display: flex;
+        flex-wrap: wrap; /* Permite que los enlaces se ajusten */
+        justify-content: center;
+        gap: 0.5rem 1rem; /* Espacio vertical y horizontal */
+    }
+
+    .main-nav a {
+        margin-left: 0; /* Quita el margen que los separaba */
+    }
+
+    /* --- Hero Section --- */
+    .hero-section {
+        height: auto; /* Altura automática para que se ajuste al contenido */
+        padding: 4rem 0;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem; /* Título más pequeño */
+    }
+
+    /* --- Sección de Información --- */
+    .info-container {
+        grid-template-columns: 1fr; /* Apila las dos tarjetas una encima de la otra */
+    }
+/* --- REGLAS PARA LOS DASHBOARDS EN MÓVIL --- */
+
+    /* Hacemos que la "tarjeta" principal ocupe todo el ancho */
+    .dashboard-card {
+        padding: 1rem; /* Menos padding en móvil */
+    }
+
+    /* Ajustes para el header del dashboard */
+    .dashboard-header {
+        padding: 1rem;
+    }
+
+    /* Forzamos a que el formulario de filtros se apile verticalmente */
+    .filter-form, .admin-header {
+        flex-direction: column;
+        align-items: stretch; /* Ocupan todo el ancho */
+    }
+    .form-group select, .search-form {
+        width: 100%; /* Ocupan todo el ancho disponible */
+    }
+    
+    /* --- TABLAS --- */
+    .table-container {
+        width: 100%;
+        overflow-x: auto; 
+        -webkit-overflow-scrolling: touch; 
+    }
+
+    table {
+        min-width: 700px; 
+    }
+
+    
+    th, td {
+        padding: 0.75rem;
+        white-space: nowrap; 
+    }
+}
+    

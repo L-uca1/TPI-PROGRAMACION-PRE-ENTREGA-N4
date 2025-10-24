@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carga de Notas - Boletín Digital</title>
+    <link rel="stylesheet" href="css/dpto_alumnado.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <h1>Boletín Digital</h1>
+            <nav class="user-nav">
+                <span id="welcome-message">Bienvenido, ...</span>
+                <a href="login.html" class="btn-logout">Cerrar Sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="dashboard-container">
+            <h2>Carga de Calificaciones</h2>
+
+            <form class="filter-form" id="filter-form">
+                <div class="form-group">
+                    <label for="curso-select">Seleccionar Curso:</label>
+                    <select id="curso-select" name="curso">
+                        <option value="">Cargando cursos...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="materia-select">Seleccionar Materia:</label>
+                    <select id="materia-select" name="materia">
+                        <option value="">Cargando materias...</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-filter">Buscar Alumnos</button>
+            </form>
+            <form id="grades-form"> 
+
+                <table class="grades-table editable">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Alumno</th>
+                            <th colspan="3">1er Cuatrimestre</th>
+                            <th colspan="3">2do Cuatrimestre</th>
+                            <th rowspan="2">Nota Final Anual</th>
+                        </tr>
+                        <tr>
+                            <th>1er Informe</th>
+                            <th>2do Informe</th>
+                            <th>Nota Cuat.</th>
+                            <th>1er Informe</th>
+                            <th>2do Informe</th>
+                            <th>Nota Cuat.</th>
+                        </tr>
+                    </thead>
+                    <tbody id="grades-tbody">
+
+                    </tbody>
+                </table>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn-save">Guardar Cambios</button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Colegio Provincial Dr. Ernesto Guevara. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/dpto_alumnado.js"></script>
+</body>
+
+</html>
